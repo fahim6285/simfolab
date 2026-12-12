@@ -27,6 +27,14 @@ Open `index.html` in a browser. It is a single self-contained file and works off
 
 SimFoLab is an independent project. It is not affiliated with, endorsed by or derived from any commercial software product. It is an educational tool, so check important results independently. See [DISCLAIMER.md](DISCLAIMER.md).
 
+## Suggestions welcome
+
+Ideas, feature requests, new examples and bug reports are all welcome.
+
+- Share ideas or ask questions in [Discussions](https://github.com/fahim6285/simfolab/discussions)
+- Report a problem or request a feature in [Issues](https://github.com/fahim6285/simfolab/issues)
+- Pull requests are welcome
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Designed by Fahim Shaik.
