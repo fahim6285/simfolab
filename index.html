@@ -85,8 +85,17 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;padding:3p
 footer i{width:3px;height:3px;border-radius:50%;background:var(--dim)}
 footer span:first-child{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 #modal{position:fixed;inset:0;background:rgba(5,8,20,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-#modal.show{display:flex}#modal .box{background:var(--panel);border-radius:18px;max-width:min(94vw,820px);max-height:92vh;overflow:auto;padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
-#modal img{max-width:100%;display:block;border-radius:10px;background:#fff}
+#modal.show{display:flex}#modal .box{background:var(--panel);border-radius:18px;width:min(94vw,980px);max-height:94vh;overflow:auto;padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+#modal img{max-width:100%;max-height:56vh;object-fit:contain;display:block;margin:0 auto}
+.imgwrap{border-radius:10px;border:1px solid var(--line);background:#fff}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.mrow .sp{flex:1}
+.ctl label{font-size:12px;color:var(--dim);display:flex;gap:5px;align-items:center}
+.ctl input[type=number]{width:74px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:3px 6px;font-size:12px}
+.dimtxt{color:var(--dim);font-size:12px}
+.mini.pri{background:var(--grad);color:#fff;border-color:transparent;font-weight:600}
+select.mini{padding:3px 8px}
+#figtools{display:flex;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap;background:var(--panel2)}#figtools .sp{flex:1}
+#p-fig.max{position:fixed!important;inset:0;z-index:18;border-radius:0!important;margin:0;display:flex!important;grid-column:auto!important;grid-row:auto!important}
 #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(6px);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:90vw}
 #toast.show{opacity:.96;transform:translateX(-50%)}
 .spin{width:13px;height:13px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:none}
@@ -149,8 +158,13 @@ footer span:first-child{font-weight:700;background:var(--grad);-webkit-backgroun
   <section class="pane" id="p-fig">
     <div class="phead"><i class="dot"></i><span>Figures</span><span class="sp"></span><button class="mini" id="png">Image</button><button class="mini" id="closefigs">Close all</button></div>
     <div id="figbar"></div>
+    <div id="figtools">
+      <button class="mini" id="zout" title="Zoom out">&minus;</button><button class="mini" id="zin" title="Zoom in">+</button><button class="mini" id="zreset" title="Reset zoom, legend and 3-D view (double-click the plot)">Reset</button>
+      <select class="mini" id="legsel" title="Legend position"><option value="auto">Legend: auto</option><option value="northeast">Top right</option><option value="northwest">Top left</option><option value="southeast">Bottom right</option><option value="southwest">Bottom left</option><option value="north">Top</option><option value="south">Bottom</option><option value="east">Right</option><option value="west">Left</option><option value="none">Hide legend</option></select>
+      <span class="sp"></span><button class="mini" id="expand" title="Full-window figure (Esc to close)">Expand</button>
+    </div>
     <div id="figwrap"><canvas id="fig"></canvas></div>
-    <div id="figstat">Hover or tap a curve to read values · drag 3-D plots to rotate</div>
+    <div id="figstat">Wheel = zoom · drag = pan · double-click = reset · drag the legend to move it · 3-D: drag to rotate</div>
   </section>
   <div id="p-side">
     <div id="side-tabs"><button data-s="p-vars" class="on">Workspace</button><button data-s="p-ref">Reference</button></div>
@@ -165,7 +179,18 @@ footer span:first-child{font-weight:700;background:var(--grad);-webkit-backgroun
   </div>
 </main>
 <footer><span>SimFoLab</span><i></i><span>Designed by Fahim Shaik</span></footer>
-<div id="modal"><div class="box"><img id="modalimg" alt="figure"><div style="display:flex;gap:8px;margin-top:10px;align-items:center"><span style="color:var(--dim);font-size:13px;flex:1">Long-press / right-click the image to save it.</span><button class="mini" id="copyimg">Copy image</button><button class="mini" id="closemodal">Close</button></div></div></div>
+<div id="modal"><div class="box">
+  <div class="mrow"><b>Export figure</b><span class="sp"></span><span id="expdim" class="dimtxt"></span></div>
+  <div class="mrow ctl">
+    <label>Size <select id="expsz" class="mini"><option value="cur">Current view</option><option value="800x600">800 × 600</option><option value="1280x720">1280 × 720 (16:9)</option><option value="1600x1000">1600 × 1000</option><option value="1920x1080">1920 × 1080</option><option value="1000x1000">1000 × 1000 (square)</option><option value="custom">Custom</option></select></label>
+    <label>W <input id="expw" type="number" min="200" max="4000" step="10"></label>
+    <label>H <input id="exph" type="number" min="150" max="4000" step="10"></label>
+    <label>Resolution <select id="expsc" class="mini"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+    <label><input type="checkbox" id="explight" checked> White background</label>
+  </div>
+  <div class="imgwrap"><img id="modalimg" alt="figure"></div>
+  <div class="mrow"><span class="dimtxt" style="flex:1">Zoom, legend position and 3-D angle are included as shown.</span><button class="mini pri" id="savepng">Save PNG</button><button class="mini" id="copyimg">Copy image</button><button class="mini" id="closemodal">Close</button></div>
+</div></div>
 <div id="toast"></div>
 <script type="text/plain" id="worker-src">"use strict";
 /* SimFoLab — value types, errors and display formatting. MIT License. */
@@ -3850,7 +3875,7 @@ const OLPlot = (() => {
     return { X, Y, Z, exact };
   }
   function resolveRange(lim, userLim, log, exact, extent, tight) {
-    let lo = lim.lo, hi = lim.hi; if (userLim && fin(userLim[0]) && fin(userLim[1])) { lo = userLim[0]; hi = userLim[1]; return { lo, hi, ...mk(lo, hi, log, extent) }; }
+    let lo = lim.lo, hi = lim.hi; if (userLim && fin(userLim[0]) && fin(userLim[1]) && userLim[0] !== userLim[1] && (!log || (userLim[0] > 0 && userLim[1] > 0))) { lo = Math.min(userLim[0], userLim[1]); hi = Math.max(userLim[0], userLim[1]); if (log) { lo = Math.log10(lo); hi = Math.log10(hi); } return { lo, hi, ...mk(lo, hi, log, extent) }; }
     if (log) { lo = Math.log10(lo); hi = Math.log10(hi); const l2 = Math.floor(lo), h2 = Math.ceil(hi); lo = l2; hi = h2 === l2 ? l2 + 1 : h2; return { lo, hi, ...mk(lo, hi, true, extent) }; }
     if (!exact && !tight) { const t = niceTicks(lo, hi, Math.max(3, extent / 60)); const st = t.step; const nlo = Math.floor(lo / st + 1e-9) * st, nhi = Math.ceil(hi / st - 1e-9) * st; lo = nlo; hi = nhi; }
     return { lo, hi, ...mk(lo, hi, false, extent) };
@@ -3878,11 +3903,11 @@ const OLPlot = (() => {
   }
 
   /* ---------- main render ---------- */
-  function render(canvas, fig, theme, st) {
-    st = st || {}; const dpr = window.devicePixelRatio || 1; const W = canvas.clientWidth, H = canvas.clientHeight;
+  function render(canvas, fig, theme, st, opts) {
+    st = st || {}; opts = opts || {}; const k = opts.k || 1; const dpr = (opts.dpr || window.devicePixelRatio || 1) * k; const W = (opts.w || canvas.clientWidth) / k, H = (opts.h || canvas.clientHeight) / k;
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H); st.hits = [];
+    ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H); st.hits = []; st.legends = [];
     if (!fig || !fig.axes.length) { ctx.fillStyle = theme.dim; ctx.font = '14px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('No figure yet — try plot(1:10).', W / 2, H / 2); return; }
     const topPad = fig.suptitle ? 26 : 0; if (fig.suptitle) { ctx.fillStyle = theme.fg; ctx.font = 'bold 15px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(tex(fig.suptitle), W / 2, 18); }
     fig.axes.forEach((ax, k) => {
@@ -3899,16 +3924,16 @@ const OLPlot = (() => {
     if (ax.is3d && !ax.series.some(s => s.type === 'contour')) return draw3D(ctx, ax, R, theme, st, key, fs);
     if (ax.series.some(s => s.type === 'contour') && !ax.series.some(s => s.type === 'surf')) ax.is3d = false;
     const lim = dataLimits(ax); const lx = ax.xscale === 'log', ly = ax.yscale === 'log';
-    let xr = resolveRange(lim.X, ax.xlim, lx, lim.exact, R.w, ax.tight), yr = resolveRange(lim.Y, ax.ylim, ly, lim.exact, R.h, ax.tight);
+    const zk = st.zoom && st.zoom[key]; let xr = resolveRange(lim.X, zk ? zk.x : ax.xlim, lx, lim.exact, R.w, ax.tight), yr = resolveRange(lim.Y, zk ? zk.y : ax.ylim, ly, lim.exact, R.h, ax.tight);
     if (ax.equal) { const sx = R.w / (xr.hi - xr.lo), sy = R.h / (yr.hi - yr.lo); const s = Math.min(sx, sy); const wx = R.w / s, wy = R.h / s; const mx = (xr.lo + xr.hi) / 2, my = (yr.lo + yr.hi) / 2; if (!lx) { xr = { ...xr, lo: mx - wx / 2, hi: mx + wx / 2 }; Object.assign(xr, mk(xr.lo, xr.hi, false, R.w)); } if (!ly) { yr = { ...yr, lo: my - wy / 2, hi: my + wy / 2 }; Object.assign(yr, mk(yr.lo, yr.hi, false, R.h)); } }
     const tx = v => R.x + ((lx ? Math.log10(Math.max(v, 1e-300)) : v) - xr.lo) / (xr.hi - xr.lo) * R.w;
     const ty = v => R.y + R.h - ((ly ? Math.log10(Math.max(v, 1e-300)) : v) - yr.lo) / (yr.hi - yr.lo) * R.h * (ax.yReverse ? -1 : 1) + (ax.yReverse ? R.h : 0) * 0 - (ax.yReverse ? R.h : 0) * 0;
     const tyf = ax.yReverse ? (v => R.y + ((v - yr.lo) / (yr.hi - yr.lo)) * R.h) : ty;
     const X = tx, Y = tyf;
-    st.hits.push({ R, xr, yr, lx, ly, yRev: !!ax.yReverse, key, ax });
+    st.hits.push({ R, xr, yr, lx, ly, yRev: !!ax.yReverse, key, ax, zoomed: !!zk });
     // background
     ctx.fillStyle = theme.axbg; ctx.fillRect(R.x, R.y, R.w, R.h);
-    ctx.save(); ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
+    const cpad = (zk || ax.xlim || ax.ylim) ? 0 : 6; ctx.save(); ctx.beginPath(); ctx.rect(R.x - cpad, R.y - cpad, R.w + 2 * cpad, R.h + 2 * cpad); ctx.clip();
     // grid
     if (ax.grid && !ax.off) {
       ctx.lineWidth = 1; ctx.strokeStyle = theme.grid; ctx.setLineDash([]);
@@ -3970,7 +3995,7 @@ const OLPlot = (() => {
       if (ax.ylabel) { ctx.save(); ctx.translate(R.x - (small ? 34 : 44), R.y + R.h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(tex(ax.ylabel), 0, 0, R.h + 40); ctx.restore(); }
     }
     if (ax.colorbar && cmapRange) drawColorbar(ctx, R, cmapRange, cmap, theme, fs);
-    if (ax.legend && !ax.off) drawLegend(ctx, ax, R, legendItems, theme, fs);
+    if (ax.legend && !ax.off) drawLegend(ctx, ax, R, legendItems, theme, fs, st, key, { X, Y });
   }
   const COL = i => [[0, 0.447, 0.741], [0.85, 0.325, 0.098], [0.929, 0.694, 0.125], [0.494, 0.184, 0.556], [0.466, 0.674, 0.188], [0.301, 0.745, 0.933], [0.635, 0.078, 0.184]][i % 7];
   function drawColorbar(ctx, R, rng, cmap, theme, fs) {
@@ -3978,12 +4003,39 @@ const OLPlot = (() => {
     ctx.strokeStyle = theme.fg; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, R.y + 0.5, w, R.h); const t = niceTicks(rng[0], rng[1], Math.max(3, R.h / 40)); ctx.fillStyle = theme.fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `${fs - 1}px system-ui,sans-serif`;
     for (const v of t.ticks) { const py = R.y + R.h - (v - rng[0]) / ((rng[1] - rng[0]) || 1) * R.h; ctx.beginPath(); ctx.moveTo(x + w, py); ctx.lineTo(x + w - 3, py); ctx.stroke(); ctx.fillText(fmtTick(v, t.step), x + w + 4, py); }
   }
-  function drawLegend(ctx, ax, R, items, theme, fs) {
-    const labels = ax.legend.labels; const ent = []; let idx = 0;
+  function legendPoints(ax, R, geo) {
+    const pts = [];
+    for (const s of ax.series) {
+      if (!s.x || !s.y || ['image', 'contour', 'surf', 'pie', 'line3'].includes(s.type)) continue;
+      const n = Math.min(s.x.length, s.y.length), stp = Math.max(1, Math.floor(n / 3000)); let px = null, py = null;
+      for (let i = 0; i < n; i += stp) {
+        if (!fin(s.x[i]) || !fin(s.y[i])) { px = null; continue; }
+        const x = geo.X(s.x[i]), y = geo.Y(s.y[i]); if (!fin(x) || !fin(y)) { px = null; continue; }
+        if (px !== null && s.ls !== 'none' && s.type !== 'scatter') { const L = Math.hypot(x - px, y - py), m = Math.min(40, Math.ceil(L / 8)); for (let k = 1; k < m; k++) pts.push([px + (x - px) * k / m, py + (y - py) * k / m]); }
+        if (s.type === 'bar' || s.type === 'stem' || s.type === 'area') { const y0 = geo.Y(0), L = Math.abs(y0 - y), m = Math.min(30, Math.ceil(L / 8)); for (let k = 1; k < m; k++) pts.push([x, y + (y0 - y) * k / m]); }
+        pts.push([x, y]); px = x; py = y;
+      }
+    }
+    return pts.filter(p => p[0] >= R.x - 2 && p[0] <= R.x + R.w + 2 && p[1] >= R.y - 2 && p[1] <= R.y + R.h + 2);
+  }
+  function drawLegend(ctx, ax, R, items, theme, fs, st, key, geo) {
+    if (st && st.legendLoc === 'none') return;
+    const labels = ax.legend.labels; const ent = [];
     const real = ax.series.filter(s => !['image', 'contour', 'surf', 'pie'].includes(s.type));
     real.forEach((s, i) => { const name = labels ? labels[i] : s.name; if (name) ent.push({ s, name }); });
     if (!ent.length) return; ctx.font = `${fs}px system-ui,sans-serif`; const lh = fs + 6; const tw = Math.max(...ent.map(e => ctx.measureText(tex(e.name)).width)); const bw = tw + 44, bh = ent.length * lh + 8;
-    const loc = (ax.legend.loc || 'best').replace('outside', ''); let x = R.x + R.w - bw - 8, y = R.y + 8; if (loc.includes('west')) x = R.x + 8; if (loc.startsWith('south')) y = R.y + R.h - bh - 8; if (loc === 'north' || loc === 'south') x = R.x + (R.w - bw) / 2; if (loc === 'east') { y = R.y + (R.h - bh) / 2; } if (loc === 'west') { y = R.y + (R.h - bh) / 2; }
+    let loc = (ax.legend.loc || 'best').replace('outside', ''); if (st && st.legendLoc && st.legendLoc !== 'auto') loc = st.legendLoc;
+    const place = l => { let x = R.x + R.w - bw - 8, y = R.y + 8; if (l.includes('west')) x = R.x + 8; if (l.startsWith('south')) y = R.y + R.h - bh - 8; if (l === 'north' || l === 'south') x = R.x + (R.w - bw) / 2; if (l === 'east' || l === 'west') y = R.y + (R.h - bh) / 2; return [x, y]; };
+    let x, y; const lp = st && st.legendPos && st.legendPos[key];
+    if (lp) { x = R.x + lp.fx * Math.max(0, R.w - bw); y = R.y + lp.fy * Math.max(0, R.h - bh); }
+    else if (loc === 'best' && geo) {
+      const pts = legendPoints(ax, R, geo); let bestN = Infinity;
+      for (const c of ['northeast', 'northwest', 'southeast', 'southwest', 'north', 'south', 'east', 'west']) {
+        const [cx, cy] = place(c); let n = 0; for (const p of pts) if (p[0] >= cx - 4 && p[0] <= cx + bw + 4 && p[1] >= cy - 4 && p[1] <= cy + bh + 4) n++;
+        if (n < bestN) { bestN = n; x = cx; y = cy; if (!n) break; }
+      }
+    } else [x, y] = place(loc === 'best' ? 'northeast' : loc);
+    if (st && st.legends) st.legends.push({ key, x, y, bw, bh, R });
     ctx.fillStyle = theme.legbg; ctx.strokeStyle = theme.grid; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.fillRect(x, y, bw, bh); ctx.strokeRect(x + 0.5, y + 0.5, bw, bh);
     ent.forEach((e, i) => { const yy = y + 4 + i * lh + lh / 2, s = e.s; const c = css(s.color, theme.fg); ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = s.lw || 1.5; if (s.type === 'bar' || s.type === 'fill' || s.type === 'area') ctx.fillRect(x + 8, yy - 5, 22, 10); else { if (s.ls && s.ls !== 'none') { dash(ctx, s.ls, ctx.lineWidth); ctx.beginPath(); ctx.moveTo(x + 8, yy); ctx.lineTo(x + 30, yy); ctx.stroke(); ctx.setLineDash([]); } if (s.marker && s.marker !== 'none') { ctx._fillMarkers = false; marker(ctx, s.marker, x + 19, yy, 6); } } ctx.fillStyle = theme.fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(tex(e.name), x + 36, yy); });
   }
@@ -4210,7 +4262,7 @@ function onMsg(m) {
   else if (m.t === 'ready') { ready = true; FUNS = new Set(m.names); buildRef(m.docs, m.names); refresh(); }
   else if (m.t === 'done') {
     const before = JSON.stringify(figData).length; figData = m.figs; if (m.state) lastState = m.state; renderVars(m.vars);
-    const changed = JSON.stringify(figData).length !== before || runFigsTouched;
+    const changed = JSON.stringify(figData).length !== before || runFigsTouched; if (changed) { pst.zoom = {}; pst.legendPos = {}; }
     updateFigUI(figCreatedThisRun()); const wasRunning = running; setRunning(false);
     if (wasRunning && !wide()) { if (figData.figs.length && changed && figCreatedThisRun()) showTab('p-fig'); else showTab('p-out'); }
   }
@@ -4258,7 +4310,7 @@ function renderVars(vars) {
 $('clearws').onclick = () => { if (running) return; engine.post({ t: 'clear' }); lastState = null; appendOut('workspace cleared\n', 'c'); };
 
 /* ---------- figures ---------- */
-const fcan = $('fig'); let curFigId = 0; const pst = { views: {}, hits: [] };
+const fcan = $('fig'); let curFigId = 0; const pst = { views: {}, hits: [], zoom: {}, legendPos: {}, legendLoc: 'auto', legends: [] };
 function updateFigUI(pickLatest) {
   const bar = $('figbar'); bar.textContent = ''; const figs = figData.figs;
   const badge = $('figbadge'); badge.textContent = figs.length; badge.classList.toggle('hide', !figs.length);
@@ -4269,21 +4321,75 @@ function updateFigUI(pickLatest) {
 }
 function drawFig() { const fig = figData.figs.find(f => f.id === curFigId); if (!fig && figData.figs.length) return; try { OLPlot.render(fcan, fig, THEMES[theme], pst); } catch (e) { console.error(e); } }
 new ResizeObserver(() => drawFig()).observe($('figwrap'));
-let drag = null;
-fcan.addEventListener('pointerdown', e => { const r = fcan.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; const h = (pst.hits || []).find(h => h.is3d && x >= h.R.x && x <= h.R.x + h.R.w && y >= h.R.y && y <= h.R.y + h.R.h); if (h) { drag = { h, x: e.clientX, y: e.clientY, v: h.view.slice() }; fcan.setPointerCapture(e.pointerId); fcan.style.touchAction = 'none'; } });
+let drag = null; let exportCanvas = null;
+const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+const hit2d = (x, y) => (pst.hits || []).find(h => !h.is3d && x >= h.R.x && x <= h.R.x + h.R.w && y >= h.R.y && y <= h.R.y + h.R.h);
+const hit3d = (x, y) => (pst.hits || []).find(h => h.is3d && x >= h.R.x && x <= h.R.x + h.R.w && y >= h.R.y && y <= h.R.y + h.R.h);
+const legendAt = (x, y) => (pst.legends || []).find(l => x >= l.x && x <= l.x + l.bw && y >= l.y && y <= l.y + l.bh);
+const syncTouch = () => { fcan.style.touchAction = Object.keys(pst.zoom).length ? 'none' : ''; };
+const toData = (isLog, v) => isLog ? Math.pow(10, v) : v;
+function setZoom(h, xlo, xhi, ylo, yhi) { pst.zoom[h.key] = { x: [toData(h.lx, xlo), toData(h.lx, xhi)], y: [toData(h.ly, ylo), toData(h.ly, yhi)] }; syncTouch(); drawFig(); }
+function zoomAt(h, mx, my, f) {
+  const R = h.R, xs = h.xr.hi - h.xr.lo, ys = h.yr.hi - h.yr.lo;
+  const cx = h.xr.lo + (mx - R.x) / R.w * xs, cy = h.yRev ? h.yr.lo + (my - R.y) / R.h * ys : h.yr.lo + (R.y + R.h - my) / R.h * ys;
+  setZoom(h, cx - (cx - h.xr.lo) * f, cx + (h.xr.hi - cx) * f, cy - (cy - h.yr.lo) * f, cy + (h.yr.hi - cy) * f);
+}
+const relPos = e => { const r = fcan.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+fcan.addEventListener('pointerdown', e => {
+  const [x, y] = relPos(e); const lg = legendAt(x, y);
+  if (lg) { drag = { kind: 'leg', lg, x, y, ox: lg.x, oy: lg.y }; fcan.setPointerCapture(e.pointerId); fcan.style.touchAction = 'none'; return; }
+  const h3 = hit3d(x, y); if (h3) { drag = { kind: 'rot', h: h3, x: e.clientX, y: e.clientY, v: h3.view.slice() }; fcan.setPointerCapture(e.pointerId); fcan.style.touchAction = 'none'; return; }
+  const h = hit2d(x, y); if (h && (e.pointerType !== 'touch' || h.zoomed)) { drag = { kind: 'pan', h, x, y, xr: { lo: h.xr.lo, hi: h.xr.hi }, yr: { lo: h.yr.lo, hi: h.yr.hi } }; fcan.setPointerCapture(e.pointerId); }
+});
 fcan.addEventListener('pointermove', e => {
-  const r = fcan.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
-  if (drag) { pst.views[drag.h.key] = [drag.v[0] - (e.clientX - drag.x) * 0.5, Math.max(-90, Math.min(90, drag.v[1] + (e.clientY - drag.y) * 0.5))]; drawFig(); return; }
+  const [x, y] = relPos(e);
+  if (drag) {
+    if (drag.kind === 'rot') { pst.views[drag.h.key] = [drag.v[0] - (e.clientX - drag.x) * 0.5, clampN(drag.v[1] + (e.clientY - drag.y) * 0.5, -90, 90)]; drawFig(); }
+    else if (drag.kind === 'leg') { const lg = drag.lg, R = lg.R, nx = clampN(drag.ox + (x - drag.x), R.x, R.x + R.w - lg.bw), ny = clampN(drag.oy + (y - drag.y), R.y, R.y + R.h - lg.bh); pst.legendPos[lg.key] = { fx: R.w > lg.bw ? (nx - R.x) / (R.w - lg.bw) : 0, fy: R.h > lg.bh ? (ny - R.y) / (R.h - lg.bh) : 0 }; drawFig(); }
+    else if (drag.kind === 'pan') {
+      const h = drag.h; if (Math.hypot(x - drag.x, y - drag.y) < 3 && !h.zoomed && !pst.zoom[h.key]) return;
+      const dxd = -(x - drag.x) / h.R.w * (drag.xr.hi - drag.xr.lo), dyd = (y - drag.y) / h.R.h * (drag.yr.hi - drag.yr.lo) * (h.yRev ? -1 : 1);
+      setZoom(h, drag.xr.lo + dxd, drag.xr.hi + dxd, drag.yr.lo + dyd, drag.yr.hi + dyd);
+    }
+    return;
+  }
+  fcan.style.cursor = legendAt(x, y) ? 'move' : hit3d(x, y) ? 'grab' : hit2d(x, y) ? 'crosshair' : '';
   const p = OLPlot.pick(pst, x, y); const stat = $('figstat');
   if (p) { stat.textContent = `x = ${(+p.x.toPrecision(6))}   y = ${(+p.y.toPrecision(6))}${p.snap ? '   (nearest point)' : ''}`; drawFig(); if (p.snap) { const c = fcan.getContext('2d'); const d = window.devicePixelRatio || 1; c.setTransform(d, 0, 0, d, 0, 0); c.strokeStyle = THEMES[theme].fg; c.lineWidth = 1.5; c.beginPath(); c.arc(p.snap.px, p.snap.py, 5, 0, 6.2832); c.stroke(); } }
 });
-const endDrag = () => { drag = null; fcan.style.touchAction = ''; };
+const endDrag = () => { drag = null; syncTouch(); };
 fcan.addEventListener('pointerup', endDrag); fcan.addEventListener('pointercancel', endDrag);
+fcan.addEventListener('wheel', e => { const [x, y] = relPos(e); const h = hit2d(x, y); if (!h) return; e.preventDefault(); zoomAt(h, x, y, e.deltaY < 0 ? 0.8 : 1.25); }, { passive: false });
+fcan.addEventListener('dblclick', e => { const [x, y] = relPos(e); const lg = legendAt(x, y); if (lg) delete pst.legendPos[lg.key]; else pst.zoom = {}; syncTouch(); drawFig(); });
+const zbtn = f => { const h = (pst.hits || []).find(h => !h.is3d); if (!h) { toast('Zoom works on 2-D plots (3-D: drag to rotate)'); return; } zoomAt(h, h.R.x + h.R.w / 2, h.R.y + h.R.h / 2, f); };
+$('zin').onclick = () => zbtn(0.7); $('zout').onclick = () => zbtn(1 / 0.7);
+$('zreset').onclick = () => { pst.zoom = {}; pst.legendPos = {}; pst.views = {}; syncTouch(); drawFig(); };
+$('legsel').onchange = e => { pst.legendLoc = e.target.value; pst.legendPos = {}; drawFig(); };
+function toggleExpand(on) { const p = $('p-fig'); const v = on === undefined ? !p.classList.contains('max') : on; p.classList.toggle('max', v); $('expand').textContent = v ? 'Close' : 'Expand'; setTimeout(drawFig, 30); }
+$('expand').onclick = () => toggleExpand();
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('modal').classList.contains('show')) $('modal').classList.remove('show'); else toggleExpand(false); });
 $('closefigs').onclick = () => { if (running || !ready) return; engine.post({ t: 'run', code: 'close all' }); };
-$('png').onclick = () => { if (!figData.figs.length) { toast('No figure to export'); return; } drawFig(); try { const url = fcan.toDataURL('image/png'); $('modalimg').src = url; $('modal').classList.add('show'); } catch (e) { toast('Could not export image'); } };
+
+/* ----- export dialog: choose size / scale / background ----- */
+function exportRender() {
+  const fig = figData.figs.find(f => f.id === curFigId); if (!fig) return;
+  const w = clampN(Math.round(+$('expw').value || 800), 200, 4000), h = clampN(Math.round(+$('exph').value || 600), 150, 4000); const sc = clampN(+$('expsc').value || 2, 1, 4);
+  const c = document.createElement('canvas'); const st = { views: pst.views, zoom: pst.zoom, legendPos: pst.legendPos, legendLoc: pst.legendLoc, hits: [], legends: [] };
+  try { const k = clampN(Math.min(w / (fcan.clientWidth || w), h / (fcan.clientHeight || h)), 0.5, 6); OLPlot.render(c, fig, THEMES[$('explight').checked ? 'light' : theme], st, { w, h, dpr: sc, k }); exportCanvas = c; $('modalimg').src = c.toDataURL('image/png'); $('expdim').textContent = `${w * sc} × ${h * sc} px`; } catch (e) { toast('Could not render image'); }
+}
+let expT = 0; const expSoon = () => { clearTimeout(expT); expT = setTimeout(exportRender, 120); };
+$('png').onclick = () => {
+  if (!figData.figs.length) { toast('No figure to export'); return; }
+  $('expw').value = Math.round(fcan.clientWidth) || 800; $('exph').value = Math.round(fcan.clientHeight) || 600; $('expsz').value = 'cur';
+  $('modal').classList.add('show'); exportRender();
+};
+$('expsz').onchange = e => { const v = e.target.value; if (v === 'cur') { $('expw').value = Math.round(fcan.clientWidth) || 800; $('exph').value = Math.round(fcan.clientHeight) || 600; } else if (v !== 'custom') { const [w, h] = v.split('x'); $('expw').value = w; $('exph').value = h; } expSoon(); };
+for (const id of ['expw', 'exph']) $(id).oninput = () => { $('expsz').value = 'custom'; expSoon(); };
+$('expsc').onchange = expSoon; $('explight').onchange = expSoon;
 $('closemodal').onclick = () => $('modal').classList.remove('show');
 $('modal').addEventListener('click', e => { if (e.target === $('modal')) $('modal').classList.remove('show'); });
-$('copyimg').onclick = async () => { try { const b = await new Promise(r => fcan.toBlob(r)); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); toast('Image copied'); } catch (e) { toast('Copy not allowed here — long-press the image instead'); } };
+$('copyimg').onclick = async () => { try { const b = await new Promise(r => exportCanvas.toBlob(r)); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); toast('Image copied'); } catch (e) { toast('Copy not allowed here — use Save PNG or right-click the image'); } };
+$('savepng').onclick = () => { if (!exportCanvas) return; exportCanvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'figure-' + curFigId + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Saving figure-' + curFigId + '.png — if nothing downloads, right-click the preview'); }); };
 
 /* ---------- reference ---------- */
 let REF = [];
