@@ -120,10 +120,56 @@ select.mini{padding:3px 8px}
 .hide{display:none!important}
 @media(max-width:560px){#copy{display:none}.wm small{display:none}.wm b{font-size:18px}.btn{padding:7px 11px}.btn.ghost{padding:7px 8px}select.btn{max-width:112px}.btn.stop .lbl{display:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="identity">
+:root{--bg:#e8e4dc;--bg2:#dfdad0;--panel:#f7f5f0;--panel2:#efebe3;--fg:#1f2421;--dim:#6b6a62;--line:#d2ccbf;--acc:#005f73;--acc2:#d1495b;--accfg:#fff;--err:#c0392b;--warn:#a86400;--ok:#2d7a46;
+--kw:#005f73;--str:#b3401f;--cm:#5f7f4f;--num:#9a5b00;--fn:#7a3e7d;--sel:#cfe3e6;--ed:#fbfaf6;--tab:#e2ddd3;--shadow:none;--r:3px;--grad:linear-gradient(0deg,#005f73,#005f73)}
+:root[data-theme=dark]{--bg:#181a19;--bg2:#1e2120;--panel:#222524;--panel2:#1c1f1e;--fg:#e6e3dc;--dim:#9a978e;--line:#333735;--acc:#2bb3c7;--acc2:#ff6b7d;--accfg:#081316;--err:#ff7b6b;--warn:#f0b24a;--ok:#6fcf8c;
+--kw:#4cc3d4;--str:#f39c7a;--cm:#8fb07c;--num:#f0b46a;--fn:#d6a2d9;--sel:#123a42;--ed:#1a1d1c;--tab:#1c1f1e;--shadow:none;--grad:linear-gradient(0deg,#2bb3c7,#2bb3c7)}
+body{font:14px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--bg)}
+header{background:var(--acc);color:#fff;padding:7px 12px;border-bottom:3px solid var(--acc2)}
+:root[data-theme=dark] header{background:#0c2a30}
+header .btn{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+header .btn:hover{border-color:#fff}
+header .btn.primary{background:var(--acc2);color:#fff}
+.wm b{letter-spacing:0}
+.wm b em{background:none;color:#ffd7a8;-webkit-text-fill-color:#ffd7a8}
+.wm small{color:rgba(255,255,255,.75)}
+.mark{border-radius:3px;box-shadow:none}
+.btn,.mini,#figbar .chip,#q,#tabs,#tabs button,#side-tabs button,.vrow,.ref,.vi,#toast,#modal .box,.imgwrap,.ctl input[type=number],.empty small code{border-radius:3px}
+.btn{box-shadow:none}
+.btn.primary{box-shadow:none}
+#tabs{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:0}
+#tabs button{border-radius:0;border-bottom:3px solid transparent;margin-bottom:-2px}
+#tabs button.on{background:transparent;box-shadow:none;border-bottom-color:var(--acc2)}
+#tabs .badge{background:var(--acc2)}
+.pane{box-shadow:none;border-radius:var(--r)}
+.phead{letter-spacing:.06em;font-weight:700;color:var(--acc);border-bottom:2px solid var(--line)}
+.phead .dot{border-radius:0;background:var(--acc2);box-shadow:none}
+.ed pre.gut,.ed pre,.ed textarea,#out,.cmd input{font-family:"Red Hat Mono",ui-monospace,monospace}
+#out{background:#14201f;color:#dce8e0}
+.cmd{background:#0f1918;border-top-color:#22322f}
+.cmd b{background:none;color:#ff8a8a;-webkit-text-fill-color:#ff8a8a}
+#p-out .phead{background:#0f1918;color:#8fb3ad;border-bottom-color:#22322f}
+#p-out .mini{background:#172523;border-color:#2b3d3a;color:#cfe2dd}
+#figbar .chip.on,#side-tabs button.on,.mini.pri{background:var(--acc);color:#fff}
+.vn,.vp,.ref .n,.ref .u,#figstat,.vi{font-family:"Red Hat Mono",ui-monospace,monospace}
+.cat{color:var(--acc2)}
+footer span:first-child{background:none;color:var(--acc);-webkit-text-fill-color:var(--acc)}
+#q:focus{box-shadow:0 0 0 3px rgba(0,95,115,.18)}
+@media(min-width:980px){
+ main{grid-template-columns:270px minmax(340px,1fr) minmax(340px,1fr);grid-template-rows:1fr 1fr;gap:0;padding:0}
+ main>.pane,#p-side{border-radius:0!important;border-width:0 1px 0 0!important}
+ #p-side{grid-column:1;grid-row:1/3}
+ #p-ed{grid-column:2;grid-row:1;border-bottom-width:1px!important}
+ #p-out{grid-column:2;grid-row:2}
+ #p-fig{grid-column:3;grid-row:1/3;border-right-width:0!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5dfc"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#14d1c0"/></linearGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#005f73"/><stop offset=".55" stop-color="#0a7c8c"/><stop offset="1" stop-color="#d1495b"/></linearGradient>
 <symbol id="i-ed" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-con" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 19h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-fig" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
